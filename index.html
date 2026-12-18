@@ -198,6 +198,7 @@ async function content(){if(CONTENT)return CONTENT;try{const r=await rpc('lca_ge
 const nameOf=u=>u.nama||u.name||u.username||'';
 const firstName=u=>esc(nameOf(u).split(' ')[0]||'');
 const isMT=u=>(u.tracks||[]).includes('mt')||/^mt$/i.test(u.program||'')||/management\s*trainee/i.test((u.jabatan||'')+' '+(u.segmen||''));
+const hx=u=>u.hubx||{};
 const isNew=u=>{if(u.doj){const d=new Date(u.doj);if(!isNaN(d))return Date.now()-d<180*864e5;}return (u.tracks||[]).includes('onb');};
 function setTheme(t){document.body.classList.remove('mt','tm');if(t)document.body.classList.add(t);}
 
@@ -237,12 +238,12 @@ const kv=(pairs)=>`<div class="kv">${pairs.filter(p=>p[1]).map(([k,v])=>`<div><s
 function topBar(html){$('topR').innerHTML=html||'';}
 
 function compBox(u,S){
-  const K=u.kompetensi;
+  const K=hx(u).kompetensi||u.kompetensi;
   if(K&&Array.isArray(K.items)&&K.items.length){
     const max=Math.max(5,...K.items.map(i=>+i.target||0),...K.items.map(i=>+i.nilai||0));
     return `<div class="dbox"><h3>Kompetensi saya <a href="${sp('hub')}" target="_top">Competency Hub →</a></h3>
       <p class="dnote" style="margin:-6px 0 12px">${esc(K.status||'')}${K.periode?' · '+esc(K.periode):''}${K.updated?' · diperbarui '+esc(tgl(K.updated)):''}</p>
-      <div class="dlist">${K.items.map(i=>{const v=+i.nilai||0,t=+i.target||0;return `<div class="kp"><div class="t">${esc(i.nama||i.kode)}</div><div class="v">${v||'–'} / ${t||'–'}</div><div class="lv"><i class="${t&&v<t?'gap':''}" style="width:${Math.min(100,v/max*100)}%"></i>${t?`<u style="left:calc(${t/max*100}% - 1px)" title="Target ${t}"></u>`:''}</div></div>`;}).join('')}</div>
+      <div class="dlist">${K.items.map(i=>{const v=+i.nilai||0,t=+i.target||0;return `<div class="kp"><div class="t">${esc(i.nama||i.kode)}</div><div class="v">${v||'–'} / ${t||'–'}</div><div class="lv"><i class="${t&&v&&v<t?'gap':''}" style="width:${Math.min(100,v/max*100)}%"></i>${t?`<u style="left:calc(${t/max*100}% - 1px)" title="Target ${t}"></u>`:''}</div></div>`;}).join('')}</div>
       <p class="dnote">Kuning = masih di bawah target · garis = target level</p></div>`;}
   const a=(S.assess||[]).slice().sort((x,y)=>String(y.at||'').localeCompare(String(x.at||'')))[0];
   return `<div class="dbox"><h3>Kompetensi saya</h3>
@@ -299,15 +300,16 @@ async function personView(){
     $('app').innerHTML=`<div class="dload" style="flex-direction:column">Profil belum bisa dimuat (${esc(e.message)}).<button class="btn" id="rt">Coba lagi ${AR}</button></div>`;$('rt').onclick=route;return;}
   if(u&&u.id){s.user=u;jset(localStorage,LSK,s);}
   u=Object.assign({},s.user,{id:s.id});const S=summarize(u,evs,C);
+  const H=hx(u);const hubCert=(H.sertifikat||[]).map(c=>({no:c.no,date:c.terbit||c.tgl,title:c.judul,hub:1}));const allCert=hubCert.concat(S.certList);
   const mt=isMT(u),nw=isNew(u);setTheme(mt?'mt':'');
   topBar(`<a class="pill" href="${sp('beranda')}" target="_top">Beranda</a><button class="pill" id="out">Keluar</button>`);
   const pr=r=>`<div class="pr"><div class="t">${esc(r.title)}<span>${r.done}/${r.total} materi</span></div><div class="bar${r.pct>=100?' ok':''}"><i style="width:${r.pct}%"></i></div></div>`;
   const learn=S.running.length||S.notYet.length?S.running.slice(0,6).map(pr).join('')+S.notYet.slice(0,Math.max(0,4-S.running.length)).map(r=>`<div class="pr"><div class="t">${esc(r.title)}<span>Belum mulai</span></div><div class="bar"><i style="width:0"></i></div></div>`).join('')
     :`<div class="dempty">${S.finished.length?'Semua program untukmu sudah selesai. Mantap!':'Belum ada program yang berjalan.'}</div>`;
   const evs2=S.myEv.slice(0,4).map(e=>evRow(e)).join('')+(S.myEv.length<2?S.openEv.slice(0,2-S.myEv.length).map(e=>evRow(e,' · <b style="color:#15803D">Terbuka untuk umum</b>')).join(''):'');
-  const certs=S.certList.slice(0,6).map(c=>`<div class="mini"><span class="ic">${SV.cert}</span><div><b>${esc(c.title)}</b><p>${c.no?'No. '+esc(c.no)+' · ':''}${esc(tgl(c.date))}</p></div></div>`).join('');
+  const certs=allCert.slice(0,8).map(c=>`<div class="mini"><span class="ic">${SV.cert}</span><div><b>${esc(c.title)}</b><p>${c.no?'No. '+esc(c.no)+' · ':''}${esc(tgl(c.date))}</p></div></div>`).join('');
   const quiz=S.qz.slice().sort((a,b)=>String(b.ts||'').localeCompare(String(a.ts||''))).slice(0,5).map(q=>{const p=Math.round(q.score/q.total*100);return `<div class="pr"><div class="t">${esc(q.title)}<span>${q.score}/${q.total}${q.tries>1?' · '+q.tries+'x':''}</span></div><div class="bar${p>=70?' ok':''}"><i style="width:${p}%"></i></div></div>`;}).join('');
-  const gap=u.kompetensi&&Array.isArray(u.kompetensi.items)?u.kompetensi.items.filter(i=>+i.target&&(+i.nilai||0)<+i.target).length:null;
+  const KK=hx(u).kompetensi||u.kompetensi;const gap=KK&&Array.isArray(KK.items)?KK.items.filter(i=>+i.target&&+i.nilai&&+i.nilai<+i.target).length:null;
   $('app').innerHTML=`<section class="prof">
     <aside class="pcard"><div class="hd"><img src="${IMG.robot}" alt=""></div><div class="bd">
       <span class="rtag ${mt?'mt':''}">${mt?'MANAGEMENT TRAINEE':'KARYAWAN'}</span>${nw?'<span class="rtag nw">KARYAWAN BARU</span>':''}
@@ -328,7 +330,7 @@ async function personView(){
       <div class="stats">
         <div class="stat"><small>Program selesai</small><b>${S.finished.length}<span> / ${S.mine.length}</span></b><p>program untukmu</p></div>
         <div class="stat"><small>Rata-rata nilai</small><b>${S.avg==null?'–':S.avg}<span>${S.avg==null?'':' / 100'}</span></b><p>${S.qz.length} kuis · percobaan pertama</p></div>
-        <div class="stat"><small>Sertifikat</small><b>${S.certList.length}</b><p>sudah didapat</p></div>
+        <div class="stat"><small>Sertifikat</small><b>${allCert.length}</b><p>training &amp; LMS</p></div>
         <div class="stat"><small>Kompetensi</small><b>${gap==null?'–':gap}${gap==null?'':'<span> gap</span>'}</b><p>${gap==null?'belum disinkronkan':'di bawah target'}</p></div>
       </div>
       <div class="sect">Ringkasan</div>
@@ -337,9 +339,12 @@ async function personView(){
         ${compBox(u,S)}
         <div class="dbox"><h3>Training berikutnya untukmu</h3><div class="dlist">${evs2||'<div class="dempty">Belum ada jadwal training untukmu.</div>'}</div></div>
         <div class="dbox"><h3>Nilai &amp; sertifikat</h3><div class="dlist">${quiz||certs?quiz+certs:'<div class="dempty">Nilai kuis dan sertifikat akan muncul setelah kamu mengerjakan materi di LMS.</div>'}</div></div>
+
+        ${H.idp?`<div class="dbox"><h3>IDP saya <a href="${sp('hub')}" target="_top">Competency Hub →</a></h3><p class="dnote" style="margin:-6px 0 12px">${esc(H.idp.status||'')}${H.idp.periode?' · '+esc(H.idp.periode):''}${H.idp.selesai?' · sampai '+esc(tgl(H.idp.selesai)):''}</p><div class="dlist">${(H.idp.targets||[]).map(t=>`<div class="pr"><div class="t">${esc(t.nama)}<span>Level ${t.asis||'–'} → ${t.tobe||'–'}</span></div><div class="bar"><i style="width:${t.tobe?Math.min(100,(t.asis||0)/t.tobe*100):0}%"></i></div><p class="dnote" style="margin:0">${t.aktivitas} aktivitas${t.deadline?' · target '+esc(tgl(t.deadline)):''}</p></div>`).join('')||'<div class="dempty">Belum ada target di IDP.</div>'}</div></div>`:`<div class="dbox"><h3>IDP saya</h3><div class="dempty">Belum ada IDP. Rencana pengembanganmu disusun bersama atasan di Competency Hub setelah asesmen.<br><a class="btn" href="${sp('hub')}" target="_top">Buka Competency Hub ${AR}</a></div></div>`}
+        <div class="dbox"><h3>Riwayat training${H.coaching?` <span style="font-size:12px;color:var(--mut);font-weight:700">${H.coaching.jumlah}x coaching</span>`:''}</h3><div class="dlist">${(H.training||[]).slice(0,12).map(t=>`<div class="mini"><span class="ic">${SV.book}</span><div><b>${esc(t.judul)}</b><p>${esc(tgl(t.tgl))}${t.penyelenggara?' · '+esc(t.penyelenggara):''}${t.ket?' · '+esc(t.ket):''}${t.sert?' · <b>Sertifikat</b>':''}</p></div></div>`).join('')||'<div class="dempty">Riwayat training dari Talent Management akan tampil di sini.</div>'}</div></div>
         ${mt?`<div class="dbox full"><h3>Program Management Trainee</h3><div class="dempty">Coaching Log, CAHELI, Penilaian Kompetensi, dan Penilaian Presentasi selama program MT akan tampil di sini setelah MT Hub siap.</div></div>`:''}
       </div>
-      <p class="dnote">Profil ini hanya bisa dilihat olehmu. Ada data yang kurang pas? Hubungi Talent Management.</p>
+      <p class="dnote">Profil ini hanya bisa dilihat olehmu.${H&&u.sinkron?' Data Competency Hub diperbarui '+esc(tgl(u.sinkron))+'.':''} Ada data yang kurang pas? Hubungi Talent Management.</p>
     </div></section>`;
   const logout=async()=>{jset(localStorage,LSK,null);gate(door());try{await rpc('lca_logout',{p_token:s.token});}catch(e){}};
   $('out').onclick=logout;$('out2').onclick=logout;
@@ -363,7 +368,7 @@ async function tmView(){
     $('app').innerHTML=`<div class="dload" style="flex-direction:column">Dashboard belum bisa dimuat (${esc(e.message)}).<button class="btn" id="rt">Coba lagi ${AR}</button></div>`;$('rt').onclick=route;return;}
   const a=s.user||{};const people=((got&&got.people&&got.people.value)||[]).filter(p=>p.active!==false);
   const baru=people.filter(isNew).sort((x,y)=>String(y.doj||'').localeCompare(String(x.doj||'')));
-  const mts=people.filter(isMT);const pwAwal=people.filter(p=>!p.pwChangedAt).length;
+  const mts=people.filter(isMT);const synced=people.filter(p=>p.hubx).length;const pwAwal=people.filter(p=>!p.pwChangedAt).length;
   const now=Date.now();const up=(C.events||[]).filter(e=>new Date(e.date).getTime()>now).sort((x,y)=>new Date(x.date)-new Date(y.date));
   const todo=(evs||[]).filter(e=>e.status==='baru'||!e.status);
   topBar(`<a class="pill" href="${gh('beranda')}" target="_blank" rel="noopener">Beranda</a><button class="pill" id="out">Keluar</button>`);
@@ -389,6 +394,7 @@ async function tmView(){
         <div class="stat"><small>Karyawan baru</small><b>${baru.length}</b><p>bergabung &lt; 6 bulan</p></div>
         <div class="stat"><small>Perlu dicek</small><b>${todo.length}</b><p>tugas &amp; jawaban forms baru</p></div>
         <div class="stat"><small>Password awal</small><b>${pwAwal}</b><p>akun belum ganti password</p></div>
+      </div><div class="dnote" style="margin-top:10px">${synced} dari ${people.length} akun sudah membawa data Competency Hub (asesmen, IDP, training, sertifikat). Sinkron otomatis tiap Talent Hub menyimpan perubahan.</div><div>
       </div>
       <div class="sect">Ringkasan</div>
       <div class="dgrid">
