@@ -74,6 +74,29 @@ body.mt .ph .av{background:linear-gradient(160deg,#FF6B6B,#C8102E)}body.tm .ph .
 .rtag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;background:var(--acc2);color:var(--acc);margin-right:6px;vertical-align:middle}
 .rtag.nw{background:#FFF4D6;color:#8A6400}
 .pwwarn{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:11px 16px;border-radius:16px;background:#FFF4D6;color:#5C4300;font-size:13.5px;margin-top:14px}
+/* ID card profil */
+.idc{display:grid;grid-template-columns:230px minmax(0,1fr);margin-top:28px;border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 34px 60px -38px rgba(11,27,63,.55);min-height:250px}
+.idc-l{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:44px 16px 18px;background:linear-gradient(160deg,#3E8BFF,#1747d6);color:#fff;text-align:center}
+body.mt .idc-l{background:linear-gradient(160deg,#FF6B6B,#C8102E)}body.tm .idc-l{background:linear-gradient(160deg,#F7C548,#B7791F)}
+.idc-l .hole{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:56px;height:12px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+.idc-photo{width:136px;height:136px;border-radius:24px;background:linear-gradient(180deg,#EEF3FF,#D3DEFF);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:4px solid rgba(255,255,255,.9);margin-bottom:12px}
+.idc-photo img{height:122px}
+.idc-role{font-size:14px;letter-spacing:.08em;line-height:1.2}.idc-l small{font-size:11px;opacity:.9}
+.idc-r{position:relative;padding:18px 24px 20px;display:flex;flex-direction:column;gap:12px}
+.idc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:3px solid var(--acc)}
+.idc-top img{height:24px}.idc-top span{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--acc)}
+.idc-name h2{font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}.idc-name h2 em{font-style:normal;color:var(--acc)}
+.idc-name p{color:var(--mut);font-size:14.5px;margin-top:4px;font-weight:600}
+.idc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 18px}
+.idc-grid small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}.idc-grid b{font-size:13.5px;font-weight:700;line-height:1.3}
+.idc-bc{position:absolute;right:22px;bottom:18px;width:120px;height:30px;opacity:.35;background:repeating-linear-gradient(90deg,#0B1B3F 0 2px,transparent 2px 4px,#0B1B3F 4px 5px,transparent 5px 8px,#0B1B3F 8px 11px,transparent 11px 13px)}
+/* pilihan pintu login */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;background:#F1F4FB;border-radius:16px}
+.doors button{border:0;background:none;padding:10px;border-radius:12px;cursor:pointer;text-align:left;display:grid;gap:2px;color:var(--ink)}
+.doors button b{font-size:13px}.doors button span{font-size:11px;color:var(--mut);line-height:1.3}
+.doors button[aria-selected="true"]{background:#fff;box-shadow:0 8px 20px -12px rgba(11,27,63,.45)}.doors button[aria-selected="true"] b{color:var(--acc)}
+body.mt .strap,body.mt .idin .bot{background:#C8102E}body.mt .idcard{background:linear-gradient(160deg,#FF6B6B,#C8102E)}body.mt .idin .tp{border-bottom-color:#C8102E}
+body.tm .strap,body.tm .idin .bot{background:#B7791F}body.tm .idcard{background:linear-gradient(160deg,#F7C548,#B7791F)}body.tm .idin .tp{border-bottom-color:#B7791F}
 /* tabs atas */
 .tabs{display:flex;gap:6px;margin-top:18px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .tabs a{flex:none;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mut);background:rgba(255,255,255,.6);border:1px solid transparent;cursor:pointer}
@@ -209,7 +232,7 @@ body.mt .ph .av{background:linear-gradient(160deg,#FF6B6B,#C8102E)}body.tm .ph .
 .foot .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 .foot .lg{display:flex;gap:12px;align-items:center;background:#fff;border-radius:999px;padding:6px 14px}.foot .lg img{height:18px}
 @media (max-width:1000px){.gate{grid-template-columns:1fr;gap:10px}.lan{margin-top:0}.apps,.stats,.soon .sg{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.cols2{grid-template-columns:1fr}}
-@media (max-width:640px){.urow{grid-template-columns:1fr}.qr{grid-template-columns:1fr 70px 44px}.kr{grid-template-columns:1fr 80px}.kr .st{grid-column:1/-1;justify-self:start}.brand b{display:none}.me span{display:none}.app{min-height:150px}.app .art{width:96px;height:88px}}
+@media (max-width:640px){.idc{grid-template-columns:1fr}.idc-l{padding-top:40px}.doors{grid-template-columns:1fr}.idc-bc{display:none}.urow{grid-template-columns:1fr}.qr{grid-template-columns:1fr 70px 44px}.kr{grid-template-columns:1fr 80px}.kr .st{grid-column:1/-1;justify-self:start}.brand b{display:none}.me span{display:none}.app{min-height:150px}.app .art{width:96px;height:88px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -355,40 +378,43 @@ function radar(items){const n=items.length;if(n<3)return '';const S=300,c=S/2,R=
     const [lx,ly]=pt(i,max+1.05);const lab=String(it.kode||it.nama||'').slice(0,6);g+=`<text x="${lx}" y="${ly+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#4A5B80" font-family="Plus Jakarta Sans">${esc(lab)}</text>`;});
   return `<svg viewBox="-20 -10 340 320" style="width:100%;max-width:360px;display:block;margin:0 auto">${g}</svg>`;}
 const stat=(ic,lab,val,sub)=>`<div class="stat"><span class="si">${ic}</span><div><small>${lab}</small><b>${val}</b><p>${sub}</p></div></div>`;
-const app=(href,cls,art,title,sub,opt={})=>`<a class="app ${cls}${opt.off?' off':''}" href="${href||'#'}" target="${opt.blank?'_blank':'_top'}" rel="noopener">${ART[art]||''}${opt.tag?`<em>${opt.tag}</em>`:''}<b>${title}</b><span>${sub}</span></a>`;
+const app=(href,cls,art,title,sub,opt={})=>`<a class="app ${cls}${opt.off?' off':''}" href="${href||'#'}" target="_blank" rel="noopener">${ART[art]||''}${opt.tag?`<em>${opt.tag}</em>`:''}<b>${title}</b><span>${sub}</span></a>`;
 const blk=(id,color,icon,title,sub,body,link)=>`<section class="blk" id="s-${id}"><div class="bh"><div class="t"><i style="background:${color}">${icon}</i><div><h3>${title}</h3><p>${sub||''}</p></div></div>${link||''}</div>${body}</section>`;
 function topBar(html){$('topR').innerHTML=html||'';}
 
 /* ================= LOGIN (satu pintu) ================= */
+let DOOR=(()=>{const h=location.hash.replace('#','');return ['karyawan','mt','tm'].includes(h)?h:'karyawan';})();
 function gate(msg){
-  setTheme('');topBar('');
+  setTheme(DOOR==='mt'?'mt':DOOR==='tm'?'tm':'');topBar(`<a class="pill" href="${sp('beranda')}" target="_top">← Beranda</a>`);
   $('app').innerHTML=`<section class="gate">
     <div class="lan"><div class="lanyard"><div class="strap"><span>ASIATOP</span><span>ASIATOP</span></div><div class="clip"></div><div class="ring"></div>
-      <div class="idcard"><div class="idin"><div class="tp"><img src="${IMG.logo}" alt="ASIATOP"></div><div class="photo"><img src="${IMG.robot}" alt=""></div><div class="bot"><b>EMPLOYEE</b><small>POWER People</small></div></div></div></div></div>
+      <div class="idcard"><div class="idin"><div class="tp"><img src="${IMG.logo}" alt="ASIATOP"></div><div class="photo"><img src="${IMG.robot}" alt=""></div><div class="bot"><b>${DOOR==='mt'?'MANAGEMENT TRAINEE':DOOR==='tm'?'TALENT MANAGEMENT':'EMPLOYEE'}</b><small>POWER People</small></div></div></div></div></div>
     <div>
       <span class="kick"><i>01</i>My Asiatop</span>
       <h1>Kartu namamu sudah siap. <em>Masuk ke profilmu!</em></h1>
       <p class="lead">Progres training, nilai, sertifikat, kompetensi, dan IDP-mu di satu tempat. Tampilan menyesuaikan otomatis dengan role-mu.</p>
       <form class="login" id="fLogin" autocomplete="on">
-        <label><span>Username</span><div class="fld"><i>${SV.user}</i><input id="lU" autocomplete="username" placeholder="contoh: aliiast" required></div></label>
+        <div class="doors" role="tablist">${[['karyawan','Karyawan','Termasuk karyawan baru & sales'],['mt','Management Trainee','Program MT Sales'],['tm','Talent Management','Akun admin LMS']].map(([k,t,d])=>`<button type="button" role="tab" data-door="${k}" aria-selected="${k===DOOR}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+        <label><span>Username</span><div class="fld"><i>${SV.user}</i><input id="lU" autocomplete="username" placeholder="${DOOR==='tm'?'Username admin LMS':'contoh: aliiast'}" required></div></label>
         <label><span>Password</span><div class="fld"><i>${SV.lock}</i><input id="lP" type="password" autocomplete="current-password" placeholder="Password LMS kamu" required><button type="button" class="peek" id="lPeek">Lihat</button></div></label>
-        <button class="btn" type="submit" id="lBtn"><span>Masuk</span> ${AR}</button>
+        <button class="btn" type="submit" id="lBtn"><span>Masuk sebagai ${DOOR==='mt'?'Management Trainee':DOOR==='tm'?'Talent Management':'Karyawan'}</span> ${AR}</button>
         <p class="err" id="lErr" ${msg?'':'hidden'}>${esc(msg||'')}</p>
-        <p class="help">Pakai akun yang sama dengan LMS Asiatop. Tim Talent Management masuk dengan akun admin LMS. Lupa password? Hubungi <a href="mailto:training@asiatop.co.id">training@asiatop.co.id</a>.</p>
+        <p class="help">${DOOR==='tm'?'Pakai akun admin LMS Asiatop.':'Pakai akun yang sama dengan LMS Asiatop.'} Lupa password? Hubungi <a href="mailto:training@asiatop.co.id">training@asiatop.co.id</a>.</p>
       </form>
-      <div class="whos"><span><i style="background:#1F5BFF"></i>Karyawan</span><span><i style="background:#C8102E"></i>Management Trainee</span><span><i style="background:#7B61FF"></i>Mentor &amp; SPM/RSM</span><span><i style="background:#B7791F"></i>Talent Management</span></div>
     </div></section>`;
+  document.querySelectorAll('[data-door]').forEach(b=>b.onclick=()=>{DOOR=b.dataset.door;history.replaceState(null,'','#'+DOOR);gate();});
   $('lPeek').onclick=()=>{const p=$('lP'),s=p.type==='password';p.type=s?'text':'password';$('lPeek').textContent=s?'Tutup':'Lihat';};
   $('fLogin').onsubmit=async ev=>{ev.preventDefault();const e=$('lErr');e.hidden=true;const u=$('lU').value.trim(),p=$('lP').value;
     const btn=$('lBtn');btn.disabled=true;btn.firstChild.textContent='Memeriksa…';
     try{
-      let r=await rpc('lca_login',{p_user:u,p_pw:p,p_kind:'person'});
+      if(DOOR==='tm'){const r=await rpc('lca_login',{p_user:u,p_pw:p,p_kind:'admin'});
+        if(r&&r.token){jset(sessionStorage,ADK,{token:r.token,user:r.user,at:new Date().toISOString()});return route();}
+        e.textContent='Username atau password admin salah. Pintu ini khusus akun admin LMS Talent Management.';e.hidden=false;return;}
+      const r=await rpc('lca_login',{p_user:u,p_pw:p,p_kind:'person'});
       if(r&&r.token){jset(localStorage,LSK,{kind:'cloud',id:r.user.id,token:r.token,user:r.user,at:new Date().toISOString()});jset(sessionStorage,ADK,null);return route();}
-      r=await rpc('lca_login',{p_user:u,p_pw:p,p_kind:'admin'});
-      if(r&&r.token){jset(sessionStorage,ADK,{token:r.token,user:r.user,at:new Date().toISOString()});return route();}
       e.textContent='Username atau password salah. Coba lagi, atau hubungi Talent Management.';e.hidden=false;
     }catch(x){e.textContent='Tidak bisa terhubung ke server: '+x.message;e.hidden=false;}
-    finally{if(document.body.contains(btn)){btn.disabled=false;btn.firstChild.textContent='Masuk';}}};
+    finally{if(document.body.contains(btn)){btn.disabled=false;btn.firstChild.textContent='Masuk sebagai '+(DOOR==='mt'?'Management Trainee':DOOR==='tm'?'Talent Management':'Karyawan');}}};
 }
 
 /* ---------- popup akun ---------- */
@@ -418,7 +444,7 @@ async function personView(){
   const R=roleOf(u),S=summarize(u,evs,C),H=u.hubx||{},nw=isNew(u),has=k=>(R.sections||[]).includes(k),hasApp=k=>(R.apps||[]).includes(k);
   setTheme(R.theme||'');
   const logout=async()=>{jset(localStorage,LSK,null);gate();try{await rpc('lca_logout',{p_token:s.token});}catch(e){}};
-  topBar(`<button class="me" id="meBtn"><i>${ini(nameOf(u))}</i><span>${esc(nameOf(u).split(' ')[0])}</span></button>`);
+  topBar(`<a class="pill" href="${sp('beranda')}" target="_top">← Beranda</a><button class="me" id="meBtn"><i>${ini(nameOf(u))}</i><span>${esc(nameOf(u).split(' ')[0])}</span></button>`);
   $('meBtn').onclick=()=>accountPopup({name:nameOf(u),sub:[u.jabatan,u.departemen].filter(Boolean).join(' · '),role:R.name,token:s.token,logout,after:()=>{s.user.pwChangedAt=new Date().toISOString();jset(localStorage,LSK,s);const w=$('pwW');if(w)w.remove();}});
 
   /* data turunan */
@@ -436,25 +462,25 @@ async function personView(){
   if(has('monitor'))add('monitor','Monitoring MT',`<section class="blk soon" id="s-monitor"><div class="bh"><div class="t"><i style="background:#7B61FF">${SV.users}</i><div><h3>Monitoring Management Trainee</h3><p>Pantau MT yang kamu dampingi</p></div></div><span class="tag">SEGERA HADIR</span></div><div class="sg"><div>Daftar MT<small>Peserta yang kamu dampingi</small></div><div>Coaching Log<small>Isi & tinjau sesi coaching</small></div><div>Penilaian<small>Kompetensi & presentasi</small></div><div>Progres<small>Training & tugas MT</small></div></div></section>`);
 
   if(has('lms')){
-    const pr=S.mine.length?`<div class="progs">${S.mine.slice(0,8).map(r=>`<div class="prg">${ring(r.cert?100:r.pct,(r.pct>=100||r.cert)?'#1E9E5A':'')}<div><b>${esc(r.title)}</b><small>${r.pct>=100||r.cert?'Selesai':r.done?r.done+' dari '+r.total+' materi':'Belum mulai'}</small></div></div>`).join('')}</div>`:`<div class="empty">${IL()}<div>Belum ada program untukmu.<br><a class="btn sm" href="${sp('lms')}" target="_top">Buka LMS ${AR}</a></div></div>`;
+    const pr=S.mine.length?`<div class="progs">${S.mine.slice(0,8).map(r=>`<div class="prg">${ring(r.cert?100:r.pct,(r.pct>=100||r.cert)?'#1E9E5A':'')}<div><b>${esc(r.title)}</b><small>${r.pct>=100||r.cert?'Selesai':r.done?r.done+' dari '+r.total+' materi':'Belum mulai'}</small></div></div>`).join('')}</div>`:`<div class="empty">${IL()}<div>Belum ada program untukmu.<br><a class="btn sm" href="${sp('lms')}" target="_blank" rel="noopener">Buka LMS ${AR}</a></div></div>`;
     const qz=S.qz.length?`<div class="qz">${S.qz.slice().sort((a,b)=>String(b.ts||'').localeCompare(String(a.ts||''))).slice(0,6).map(q=>{const p=Math.round(q.score/q.total*100);return `<div class="qr"><b>${esc(q.title)}</b><div class="bar${p>=70?' ok':''}"><i style="width:${p}%"></i></div><span>${q.score}/${q.total}</span></div>`;}).join('')}</div>`:'';
     const up=S.up.length?`<div class="sect" style="margin-top:18px">Training berikutnya</div><div class="dlist">${S.up.slice(0,3).map(e=>{const d=new Date(e.date);return `<div class="mini"><div class="dd"><b>${d.getDate()}</b><small>${BLN[d.getMonth()]}</small></div><div><b>${esc(e.title)}</b><p>${jam(e.date)}${e.location?' · '+esc(e.location):''}</p></div></div>`;}).join('')}</div>`:'';
-    add('lms','Progres LMS',blk('lms','linear-gradient(150deg,#4F95FF,#1F5BFF)',SV.book,'Progres belajar di LMS',`${S.finished.length} dari ${S.mine.length} program selesai${S.avg!=null?' · rata-rata nilai '+S.avg:''}`,pr+qz+up,`<a class="lk" href="${sp('lms')}" target="_top">Buka LMS →</a>`));
+    add('lms','Progres LMS',blk('lms','linear-gradient(150deg,#4F95FF,#1F5BFF)',SV.book,'Progres belajar di LMS',`${S.finished.length} dari ${S.mine.length} program selesai${S.avg!=null?' · rata-rata nilai '+S.avg:''}`,pr+qz+up,`<a class="lk" href="${sp('lms')}" target="_blank" rel="noopener">Buka LMS →</a>`));
   }
   if(has('kompetensi')){
     const body=KI.length?`<div class="grid2"><div>${radar(KI.filter(i=>+i.target||+i.nilai))}<div class="kleg"><span><i style="background:rgba(31,91,255,.35);border:2px solid #1F5BFF"></i>Level kamu</span><span><i style="border:2px dashed #0B1B3F"></i>Target jabatan</span></div></div>
       <div><div class="ksum"><div style="background:#FFF1D6;color:#8A5A00"><b>${kc.Gap}</b><small>Gap</small></div><div style="background:#E3F7EC;color:#14532D"><b>${kc.Fit}</b><small>Fit</small></div><div style="background:#E6EDFF;color:#1F5BFF"><b>${kc.Above}</b><small>Above</small></div></div>
       <div class="klist">${KI.map(i=>{const v=+i.nilai||0,t=+i.target||0,st=kst(i);return `<div class="kr"><div><b>${esc(i.nama||i.kode)}</b><small>${esc(i.jenis||'')}${t?' · target level '+t:''}</small></div><div class="dots">${[1,2,3,4,5].map(n=>`<i class="${n<=v?(st==='Gap'?'gap':'on'):''}${n===t?' tgt':''}"></i>`).join('')}</div><span class="st ${st}">${st==='na'?'Belum':st}</span></div>`;}).join('')}</div></div></div>`
-      :`<div class="empty">${IL('#E3F7EC')}<div>Hasil asesmen kompetensimu (level, target jabatan, dan gap) akan tampil di sini setelah kamu dan atasan mengisi asesmen di Competency Hub.<br><a class="btn sm" href="${sp('hub')}" target="_top">Buka Competency Hub ${AR}</a></div></div>`;
-    add('kompetensi','Kompetensi',blk('kompetensi','linear-gradient(150deg,#4FD48C,#1f9c58)',SV.radar,'Competency Assessment',K?[K.status,K.periode,K.updated?'diperbarui '+tgl(K.updated):''].filter(Boolean).map(esc).join(' · '):'Peta kompetensi sesuai level jabatanmu',body,K?`<a class="lk" href="${sp('hub')}" target="_top">Competency Hub →</a>`:''));
+      :`<div class="empty">${IL('#E3F7EC')}<div>Hasil asesmen kompetensimu (level, target jabatan, dan gap) akan tampil di sini setelah kamu dan atasan mengisi asesmen di Competency Hub.<br><a class="btn sm" href="${sp('hub')}" target="_blank" rel="noopener">Buka Competency Hub ${AR}</a></div></div>`;
+    add('kompetensi','Kompetensi',blk('kompetensi','linear-gradient(150deg,#4FD48C,#1f9c58)',SV.radar,'Competency Assessment',K?[K.status,K.periode,K.updated?'diperbarui '+tgl(K.updated):''].filter(Boolean).map(esc).join(' · '):'Peta kompetensi sesuai level jabatanmu',body,K?`<a class="lk" href="${sp('hub')}" target="_blank" rel="noopener">Competency Hub →</a>`:''));
   }
   if(has('idp')){
     const I=H.idp;let body;
     if(I){const a=new Date(I.mulai),b=new Date(I.selesai),now=Date.now();const pct=!isNaN(a)&&!isNaN(b)&&b>a?Math.max(0,Math.min(100,(now-a)/(b-a)*100)):0;
       body=`${!isNaN(a)&&!isNaN(b)?`<div class="per"><div class="ln"><i style="width:${pct}%"></i><u style="left:calc(${pct}% - 2px)" title="Hari ini"></u></div><div class="lb"><span>Mulai ${esc(tgl(I.mulai))}</span><span>Hari ini</span><span>Selesai ${esc(tgl(I.selesai))}</span></div></div>`:''}
       <div class="tgts">${(I.targets||[]).map(t=>`<div class="tg"><b>${esc(t.nama)}</b><p>${t.aktivitas} aktivitas pengembangan${t.deadline?' · target '+esc(tgl(t.deadline)):''}</p><div class="step"><span class="a" title="Level sekarang">${t.asis||'–'}</span><span class="ar2"></span><span class="b" title="Level tujuan">${t.tobe||'–'}</span></div></div>`).join('')||'<div class="empty">Belum ada target di IDP.</div>'}</div>`;}
-    else body=`<div class="empty">${IL('#FFF1D6')}<div>Belum ada IDP. Rencana pengembanganmu disusun bersama atasan di Competency Hub setelah asesmen kompetensi.<br><a class="btn sm" href="${sp('hub')}" target="_top">Buka Competency Hub ${AR}</a></div></div>`;
-    add('idp','IDP',blk('idp','linear-gradient(150deg,#FFCB4D,#E9A100)',SV.route,'Individual Development Plan',I?[I.status,I.periode].filter(Boolean).map(esc).join(' · '):'Rencana pengembangan 70-20-10',body,I?`<a class="lk" href="${sp('hub')}" target="_top">Lihat di Competency Hub →</a>`:''));
+    else body=`<div class="empty">${IL('#FFF1D6')}<div>Belum ada IDP. Rencana pengembanganmu disusun bersama atasan di Competency Hub setelah asesmen kompetensi.<br><a class="btn sm" href="${sp('hub')}" target="_blank" rel="noopener">Buka Competency Hub ${AR}</a></div></div>`;
+    add('idp','IDP',blk('idp','linear-gradient(150deg,#FFCB4D,#E9A100)',SV.route,'Individual Development Plan',I?[I.status,I.periode].filter(Boolean).map(esc).join(' · '):'Rencana pengembangan 70-20-10',body,I?`<a class="lk" href="${sp('hub')}" target="_blank" rel="noopener">Lihat di Competency Hub →</a>`:''));
   }
   if(has('training')){
     let body;if(trainings.length||S.up.length){let yr='';const items=[];
@@ -463,11 +489,11 @@ async function personView(){
         items.push(`<div class="ti"><b>${esc(t.judul)}</b><p>${esc(tgl(t.tgl))}${t.penyelenggara?' · '+esc(t.penyelenggara):''}${t.narasumber?' · '+esc(t.narasumber):''}</p>${t.sert||t.ket?`<div class="chips">${t.sert?'<span class="s">BERSERTIFIKAT</span>':''}${t.ket?`<span class="k">${esc(t.ket)}</span>`:''}</div>`:''}</div>`);});
       body=`<div class="tl">${items.join('')}</div>`;}
     else body=`<div class="empty">${IL('#FDE7EA')}<div>Riwayat training yang dicatat Talent Management akan tampil di sini, lengkap dengan sertifikat dan ikatan dinas.</div></div>`;
-    add('training','Training',blk('training','linear-gradient(150deg,#FF7A7A,#D93636)',SV.clock,'Riwayat Training',`${trainings.length} training tercatat${H.coaching?' · '+H.coaching.jumlah+'x coaching':''}`,body,`<a class="lk" href="${sp('kalender')}" target="_top">Kalender training →</a>`));
+    add('training','Training',blk('training','linear-gradient(150deg,#FF7A7A,#D93636)',SV.clock,'Riwayat Training',`${trainings.length} training tercatat${H.coaching?' · '+H.coaching.jumlah+'x coaching':''}`,body,`<a class="lk" href="${sp('kalender')}" target="_blank" rel="noopener">Kalender training →</a>`));
   }
   if(has('sertifikat')){
     const rb='<svg class="rb" viewBox="0 0 38 54"><path d="M6 0h26v54l-13-9-13 9z" fill="#E9A100"/><circle cx="19" cy="18" r="9" fill="#FFF3C4"/></svg>';
-    const body=certs.length?`<div class="certs">${certs.map(c=>`<div class="cert">${rb}<small>SERTIFIKAT ${esc(c.src.toUpperCase())}</small><b>${esc(c.title)}</b><p>${c.no?`No. <code>${esc(c.no)}</code><br>`:''}${esc(tgl(c.date))}</p>${c.src==='Training'?`<a href="${sp('cek')}" target="_top">Cek keaslian →</a>`:`<a href="${sp('lms')}" target="_top">Unduh di LMS →</a>`}</div>`).join('')}</div>`
+    const body=certs.length?`<div class="certs">${certs.map(c=>`<div class="cert">${rb}<small>SERTIFIKAT ${esc(c.src.toUpperCase())}</small><b>${esc(c.title)}</b><p>${c.no?`No. <code>${esc(c.no)}</code><br>`:''}${esc(tgl(c.date))}</p>${c.src==='Training'?`<a href="${sp('cek')}" target="_blank" rel="noopener">Cek keaslian →</a>`:`<a href="${sp('lms')}" target="_blank" rel="noopener">Unduh di LMS →</a>`}</div>`).join('')}</div>`
       :`<div class="empty">${IL('#FFF3D1')}<div>Sertifikat dari training dan program LMS yang kamu selesaikan akan terkumpul di sini.</div></div>`;
     add('sertifikat','Sertifikat',blk('sertifikat','linear-gradient(150deg,#F7C548,#B7791F)',SV.cert,'Sertifikat Saya',`${certs.length} sertifikat`,body,''));
   }
@@ -479,10 +505,11 @@ async function personView(){
   const gap=KI.length?kc.Gap:null;
 
   $('app').innerHTML=`
-    <section class="ph"><span class="av"><img src="${IMG.robot}" alt=""></span><div class="who">
-      <div><span class="rtag">${esc(R.name.toUpperCase())}</span>${nw?'<span class="rtag nw">KARYAWAN BARU</span>':''}</div>
-      <h2>Halo, <em>${esc(nameOf(u).split(' ')[0])}!</em> <span style="font-weight:700;color:var(--mut);font-size:.6em">${esc(nameOf(u))}</span></h2>
-      <div class="facts">${[['Jabatan',u.jabatan],['Departemen',u.departemen],['Divisi',u.divisi],['Entitas',u.entitas],['Atasan',u.atasan],['Bergabung',u.doj?tgl(u.doj):'']].filter(x=>x[1]).map(([k,v])=>`<span>${k} <b>${esc(v)}</b></span>`).join('')}</div></div></section>
+    <section class="idc"><div class="idc-l"><span class="hole"></span><div class="idc-photo"><img src="${IMG.robot}" alt=""></div><b class="idc-role">${esc(R.name.toUpperCase())}</b><small>POWER People</small></div>
+      <div class="idc-r"><div class="idc-top"><img src="${IMG.logo}" alt="ASIATOP"><span>EMPLOYEE ID CARD</span></div>
+        <div class="idc-name"><h2>Halo, <em>${esc(nameOf(u).split(' ')[0])}!</em></h2><p>${esc(nameOf(u))}${nw?' <span class="rtag nw">KARYAWAN BARU</span>':''}</p></div>
+        <div class="idc-grid">${[['Jabatan',u.jabatan],['Departemen',u.departemen],['Divisi',u.divisi],['Entitas',u.entitas],['Atasan',u.atasan],['Bergabung',u.doj?tgl(u.doj):''],['Username',u.username]].filter(x=>x[1]).map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>
+        <div class="idc-bc" aria-hidden="true"></div></div></section>
     ${u.pwChangedAt?'':`<div class="pwwarn" id="pwW"><span>🔒 Kamu masih memakai password awal. Ganti supaya profilmu hanya bisa dibuka olehmu.</span><button class="pill" id="pwGo">Ganti password</button></div>`}
     <div class="sect">Aplikasi</div><div class="apps">${appsHtml}</div>
     <div class="stats">
@@ -497,9 +524,10 @@ async function personView(){
   if($('pwGo'))$('pwGo').onclick=()=>$('meBtn').click();
   wireTabs();
 }
-function wireTabs(){const T=$('tabs');if(!T)return;T.onclick=e=>{const a=e.target.closest('[data-go]');if(!a)return;const el=$('s-'+a.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});};
-  const links=[...T.querySelectorAll('a')];const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.dataset.go===x.target.id.slice(2)));}}),{rootMargin:'-30% 0px -60% 0px'});
-  links.forEach(l=>{const el=$('s-'+l.dataset.go);if(el)io.observe(el);});}
+function wireTabs(){const T=$('tabs');if(!T)return;const links=[...T.querySelectorAll('a')];
+  const show=id=>{links.forEach(l=>{const on=l.dataset.go===id;l.classList.toggle('on',on);const el=$('s-'+l.dataset.go);if(el)el.hidden=!on;});try{sessionStorage.setItem('mya_tab',id);}catch(e){}};
+  T.onclick=e=>{const a=e.target.closest('[data-go]');if(a)show(a.dataset.go);};
+  let st=null;try{st=sessionStorage.getItem('mya_tab');}catch(e){}show(links.some(l=>l.dataset.go===st)?st:(links[0]&&links[0].dataset.go));}
 
 /* ================= TALENT MANAGEMENT ================= */
 let TM={tab:'ring',people:null,ver:null,dirty:{},q:'',f:''};
@@ -513,14 +541,17 @@ async function tmView(){
   TM.people=(got&&got.people&&got.people.value)||[];TM.ver=got&&got.people?got.people.version:null;TM.dirty={};TM.evs=evs||[];TM.C=C;TM.s=s;
   const a=s.user||{};
   const logout=async()=>{jset(sessionStorage,ADK,null);gate();try{await rpc('lca_logout',{p_token:s.token});}catch(e){}};
-  topBar(`<button class="me" id="meBtn"><i>${ini(a.name||a.username)}</i><span>${esc(String(a.name||a.username||'').split(' ')[0])}</span></button>`);
+  topBar(`<a class="pill" href="${sp('beranda')}" target="_top">← Beranda</a><button class="me" id="meBtn"><i>${ini(a.name||a.username)}</i><span>${esc(String(a.name||a.username||'').split(' ')[0])}</span></button>`);
   $('meBtn').onclick=()=>accountPopup({name:a.name||a.username||'Admin',sub:'Admin LMS'+(a.role==='super'?' (super)':''),role:'Talent Management',logout});
   tmRender();
 }
 function tmRender(){
   const s=TM.s,a=s.user||{},act=TM.people.filter(p=>p.active!==false);
-  const head=`<section class="ph"><span class="av"><img src="${IMG.robot}" alt=""></span><div class="who"><div><span class="rtag">TALENT MANAGEMENT</span>${a.role==='super'?'<span class="rtag">SUPER ADMIN</span>':''}</div>
-    <h2>Halo, <em>${esc(String(a.name||a.username||'').split(' ')[0])}!</em></h2><div class="facts"><span>Akses <b>Admin LMS</b></span><span>Sesi <b>12 jam di tab ini</b></span></div></div></section>
+  const head=`<section class="idc"><div class="idc-l"><span class="hole"></span><div class="idc-photo"><img src="${IMG.robot}" alt=""></div><b class="idc-role">TALENT MANAGEMENT</b><small>Learning &amp; Development</small></div>
+      <div class="idc-r"><div class="idc-top"><img src="${IMG.logo}" alt="ASIATOP"><span>ADMIN ID CARD</span></div>
+        <div class="idc-name"><h2>Halo, <em>${esc(String(a.name||a.username||'').split(' ')[0])}!</em></h2><p>${esc(a.name||a.username||'')}${a.role==='super'?' <span class="rtag">SUPER ADMIN</span>':''}</p></div>
+        <div class="idc-grid"><div><small>Akses</small><b>Admin LMS</b></div><div><small>Username</small><b>${esc(a.username||'')}</b></div><div><small>Sesi</small><b>12 jam di tab ini</b></div></div>
+        <div class="idc-bc" aria-hidden="true"></div></div></section>
     <nav class="tabs"><a data-t="ring" class="${TM.tab==='ring'?'on':''}">Ringkasan</a><a data-t="role" class="${TM.tab==='role'?'on':''}">Role &amp; Akses</a></nav>`;
   $('app').innerHTML=head+'<div id="tmBody"></div>';
   document.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{TM.tab=x.dataset.t;tmRender();});
